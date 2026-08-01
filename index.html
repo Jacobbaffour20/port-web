@@ -238,6 +238,11 @@
         function closemenu() {
             sidemenu.style.right = "-200px"
         }
+
+        var sidemenuLinks = sidemenu.querySelectorAll("li a");
+        sidemenuLinks.forEach(function (link) {
+            link.addEventListener("click", closemenu);
+        });
     </script>
 
 
