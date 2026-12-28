@@ -4,9 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PORT JKBG</title>
+    <title>Jacob Gyamfi | Portfolio</title>
+    <meta name="description" content="Portfolio of Jacob Kyei Baffour Gyamfi, a Computer Science and Engineering graduate based in Ghana.">
+    <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
     <link rel="stylesheet" href="STYLE.CSS">
-    <script src="https://kit.fontawesome.com/8ffbc640b0.js" crossorigin="anonymous"></script>
 </head>
 
 <body>
@@ -14,21 +15,21 @@
 
         <div class="container">
             <nav>
-                <img src="PICS/LOGO1.png" class="logo">
+                <a href="#header" class="logo">JK<span>BG</span></a>
                 <ul id="sidemenu">
                     <li><a href="#header">Home</a></li>
                     <li><a href="#about">About</a></li>
-                    <li><a href="#services">Service</a></li>
+                    <li><a href="#services">Services</a></li>
                     <li><a href="#portfolio">Portfolio</a></li>
                     <li><a href="#contact">Contact</a></li>
-                    <i class="fa-solid fa-xmark" onclick="closemenu()"></i>
+                    <li class="menu-close"><button type="button" class="menu-btn" aria-label="Close menu" onclick="closemenu()"><i class="fa-solid fa-xmark"></i></button></li>
                 </ul>
-                <i class="fa-solid fa-bars" onclick="openmenu()"></i>
+                <button type="button" class="menu-btn menu-open" aria-label="Open menu" aria-controls="sidemenu" aria-expanded="false" onclick="openmenu()"><i class="fa-solid fa-bars"></i></button>
             </nav>
             <div class="header-text">
                 <p>STUDENT ENGINEER - CSE</p>
-                <H1>Hi, I'm <span>Jacob</span> <br>from Ghana</H1>
-                <a href="JACOB GYAMFI 0249007664.pdf" download class="btn btn2">Download Cv</a>
+                <h1>Hi, I'm <span>Jacob</span> <br>from Ghana</h1>
+                <a href="JACOB GYAMFI 0249007664.pdf" download class="btn btn2">Download CV</a>
             </div>
 
         </div>
@@ -38,11 +39,8 @@
     <div id="about">
         <div class="container">
             <div class="row">
-                <div class="about-col-1">
-                    <img src="PICS/about me-Photoroom.png" alt="">
-                </div>
                 <div class="about-col-2">
-                    <h1 class="sub-title">About Me</h1>
+                    <h2 class="sub-title">About Me</h2>
                     <p>A Computer Science and Engineering graduate from the University of Mines and Technology
                         (UMaT), with a strong foundation in software development, data analysis, and computer systems
                         design. Based in Ghana, I am passionate about technology and innovation, and constantly eager to
@@ -109,26 +107,25 @@
     <!-- ----------------services----------- -->
     <div id="services">
         <div class="container">
-            <h1 class="sub-title"> My Services</h1>
+            <h2 class="sub-title">My Services</h2>
             <div class="services-list">
                 <div>
                     <i class="fa-solid fa-code"></i>
-                    <h2>Full-Stack Development</h2>
+                    <h3>Full-Stack Development</h3>
                     <p>As a full-stack developer, I build both the front-end and back-end of web applications. I work with technologies like HTML, CSS, and JavaScript to create user-friendly interfaces, while using languages like Python, Node.js, or PHP to handle server-side logic. I manage databases, APIs, and server configurations to ensure everything runs smoothly. From designing the user experience to handling data storage and security, I develop complete applications from start to finish.</p>
-                    <a href="#">Learn More</a>
+                    <a href="#contact">Get in Touch</a>
                 </div>
                 <div>
                     <i class="fa-solid fa-crop"></i>
-                    <h2>Ui/Ux Design</h2>
-                    <p>Ui/Ux Design</h2>
+                    <h3>UI/UX Design</h3>
                     <p>As a UI/UX designer, I create user-friendly and visually appealing interfaces that enhance the overall experience of an application or website. I focus on UI (User Interface) by designing layouts, colors, typography, and interactive elements to make the product look good. On the UX (User Experience) side, I research user behavior, create wireframes, and test prototypes to ensure smooth navigation and usability. My goal is to make digital products both functional and enjoyable for users.</p>
-                    <a href="#">Learn More</a>
+                    <a href="#contact">Get in Touch</a>
                 </div>
                 <div>
                     <i class="fa-brands fa-app-store-ios"></i>
-                    <h2>Mobile App Development</h2>
+                    <h3>Mobile App Development</h3>
                     <p>As a mobile developer, I build applications for smartphones and tablets, ensuring they are fast, responsive, and user-friendly. I work with frameworks like Flutter, React Native, or native languages like Swift (iOS) and Kotlin (Android) to create seamless mobile experiences. I handle both front-end UI design and back-end integration, connecting the app to databases and APIs. My goal is to develop high-performance, visually appealing, and functional mobile apps that meet user needs.</p>
-                    <a href="#">Learn More</a>
+                    <a href="#contact">Get in Touch</a>
                 </div>
             </div>
 
@@ -138,37 +135,36 @@
     <!-- --------------------portfolio------------------------ -->
     <div id="portfolio">
         <div class="container">
-            <h1 class="sub-title">My Work</h1>
+            <h2 class="sub-title">My Work</h2>
             <div class="work-list">
                 <div class="work">
-                    <img src="/Screenshot 2025-04-04 040216.png" alt="">
+                    <img src="Screenshot 2025-04-04 040216.png" alt="Instagram clone screens designed in Figma">
                     <div class="layer">
                         <h3>IG CLONE</h3>
                         <p>A Figma Clone of Instagram</p>
-                        <a
-                            href="https://www.figma.com/proto/eCEqomuFthXtR5HVMML1QV/IG-UI%2FUX-(Community)?node-id=0-1&t=VoJupwHhfLIl04v4-1"><i
+                        <a href="https://www.figma.com/proto/eCEqomuFthXtR5HVMML1QV/IG-UI%2FUX-(Community)?node-id=0-1&t=VoJupwHhfLIl04v4-1" target="_blank" rel="noopener" aria-label="View the Instagram clone on Figma"><i
                                 class="fa-solid fa-link"></i></a>
                     </div>
                 </div>
                 <div class="work">
-                    <img src="/Screenshot 2025-04-04 041436.png" alt="">
+                    <img src="Screenshot 2025-04-04 041436.png" alt="Skills Sage job search screen">
                     <div class="layer">
                         <h3>SKILLS SAGE</h3>
                         <p>Final Year Project Documentation</p>
-                        <a href="/GYAMFI JACOB KYEI BAFFOUR - BS24104720.pdf" download><i class="fa-solid fa-link"></i></a>
+                        <a href="GYAMFI JACOB KYEI BAFFOUR - BS24104720.pdf" download aria-label="Download the Skills Sage documentation"><i class="fa-solid fa-link"></i></a>
                     </div>
                 </div>
                 <div class="work">
-                    <img src="/Screenshot 2025-04-02 010939.png" alt="">
+                    <img src="Screenshot 2025-04-02 010939.png" alt="Wine shop website design">
                     <div class="layer">
                         <h3>WINE SHOP</h3>
                         <p>Figma Wine Shop Interface</p>
-                        <a href="https://www.behance.net/gallery/182259785/WINE-SHOP-UI"><i
+                        <a href="https://www.behance.net/gallery/182259785/WINE-SHOP-UI" target="_blank" rel="noopener" aria-label="View the wine shop design on Behance"><i
                                 class="fa-solid fa-link"></i></a>
                     </div>
                 </div>
             </div>
-            <a href="#" class="btn"> See More</a>
+            <a href="https://github.com/Jacobbaffour20" target="_blank" rel="noopener" class="btn">See More on GitHub</a>
         </div>
     </div>
     <!-- --------------contact--------- -->
@@ -184,32 +180,29 @@
                     <p><i class="fa-solid fa-square-phone"></i> <a href="tel:+233249007664">+233 249 00 7664</a></p>
                     <p><i class="fa-solid fa-square-phone"></i> <a href="tel:+233206027217">+233 206 02 7217</a></p>
                     <div class="social-icons">
-                        <a href="https://www.linkedin.com/in/jacob-gyamfi-9a6479237"><i
+                        <a href="https://www.linkedin.com/in/jacob-gyamfi-9a6479237" target="_blank" rel="noopener" aria-label="LinkedIn"><i
                                 class="fa-brands fa-linkedin"></i></a>
-                        <a
-                            href="https://github.com/Jacobbaffour20/Jacobbaffour20/blame/1e5c14d13a7fbbdd4b48e9bf967b5e8318fc2700/README.md"><i
+                        <a href="https://github.com/Jacobbaffour20" target="_blank" rel="noopener" aria-label="GitHub"><i
                                 class="fa-brands fa-github"></i></a>
-                        <a href=""><i class="fa-brands fa-facebook"></i></a>
-                        <a href=""><i class="fa-brands fa-twitter-square"></i></a>
-                        <a href="https://www.instagram.com/jacobbaffour?igsh=eTZ3b21ycWdybjBo&utm_source=qr"><i
+                        <a href="https://www.instagram.com/jacobbaffour?igsh=eTZ3b21ycWdybjBo&utm_source=qr" target="_blank" rel="noopener" aria-label="Instagram"><i
                                 class="fa-brands fa-instagram"></i></a>
 
                     </div>
-                    <a href="JACOB GYAMFI 0249007664.pdf" download class="btn btn2">Download Cv</a>
+                    <a href="JACOB GYAMFI 0249007664.pdf" download class="btn btn2">Download CV</a>
                 </div>
                 <div class="contact-right">
                     <form name="submit-to-google-sheet">
-                        <input type="text" name="Name" placeholder="Your Name" required>
-                        <input type="email" name="email" placeholder="Your Email" required>
-                        <textarea name="Message" rows="6" placeholder="Your Message"></textarea>
-                        <button type="submit" class="btnn2 ">Submit</button>
+                        <input type="text" name="Name" placeholder="Your Name" aria-label="Your name" autocomplete="name" required>
+                        <input type="email" name="email" placeholder="Your Email" aria-label="Your email" autocomplete="email" required>
+                        <textarea name="Message" rows="6" placeholder="Your Message" aria-label="Your message" required></textarea>
+                        <button type="submit" class="btnn2">Submit</button>
                     </form>
-                    <span id="msg"></span>
+                    <span id="msg" role="status"></span>
                 </div>
             </div>
         </div>
         <div class="copyright">
-            <p>Copyright © JKBG Port <i class="fa-solid fa-crown"></i>. </p>
+            <p>Copyright © JKBG Port <i class="fa-solid fa-crown"></i></p>
         </div>
     </div>
 
@@ -232,11 +225,14 @@
 
     <script>
         var sidemenu = document.getElementById("sidemenu");
+        var menuButton = document.querySelector(".menu-open");
         function openmenu() {
-            sidemenu.style.right = "0"
+            sidemenu.classList.add("open");
+            menuButton.setAttribute("aria-expanded", "true");
         }
         function closemenu() {
-            sidemenu.style.right = "-200px"
+            sidemenu.classList.remove("open");
+            menuButton.setAttribute("aria-expanded", "false");
         }
 
         var sidemenuLinks = sidemenu.querySelectorAll("li a");
@@ -251,24 +247,38 @@
         const form = document.forms['submit-to-google-sheet']
         const msg = document.getElementById("msg")
 
+        const submitButton = form.querySelector("button[type='submit']")
+        let msgTimer
+
+        function showMessage(text, isError) {
+            clearTimeout(msgTimer)
+            msg.textContent = text
+            msg.classList.toggle("error", isError)
+            if (!isError) {
+                msgTimer = setTimeout(() => { msg.textContent = "" }, 5000)
+            }
+        }
+
         form.addEventListener('submit', e => {
             e.preventDefault()
+            submitButton.disabled = true
+            submitButton.textContent = "Sending..."
             fetch(scriptURL, { method: 'POST', body: new FormData(form) })
                 .then(response => {
-                    msg.innerHTML = "Message sent successfully"
-                    setTimeout(function () {
-                        msg.innerHTML = ""
-                    }, 5000)
+                    if (!response.ok) throw new Error("HTTP " + response.status)
+                    showMessage("Message sent successfully", false)
                     form.reset()
                 })
-                .catch(error => console.error('Error!', error.message))
+                .catch(error => {
+                    console.error('Error!', error.message)
+                    showMessage("Sorry, your message could not be sent. Please email me instead.", true)
+                })
+                .finally(() => {
+                    submitButton.disabled = false
+                    submitButton.textContent = "Submit"
+                })
         })
     </script>
-
-
-
-
-
 
 </body>
 
