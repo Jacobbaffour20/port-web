@@ -220,8 +220,7 @@ nav::before {
   border-left: 3px solid #ff004f;
 }
 
-.work,
-.work img {
+.work {
   border-radius: 28px;
 }
 
@@ -229,7 +228,7 @@ nav::before {
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
 }
 
-/* Bright glass edge drawn over the picture */
+/* Bright glass edge drawn over the cover */
 .work::after {
   content: "";
   position: absolute;
