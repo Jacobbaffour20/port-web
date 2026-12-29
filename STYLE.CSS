@@ -514,11 +514,7 @@ nav ul {
 
 /* ------contact------------ */
 .contact-left {
-  flex-basis: 35%;
-}
-
-.contact-right {
-  flex-basis: 60%;
+  flex-basis: 100%;
 }
 
 .contact-left p {
@@ -563,10 +559,6 @@ nav ul {
 
 .btn.btn2 {
   display: inline-block;
-}
-
-.contact-right form {
-  width: 100%;
 }
 
 form input,
@@ -776,11 +768,6 @@ form textarea:focus-visible {
     font-size: 16px;
   }
 
-  .contact-left,
-  .contact-right {
-    flex-basis: 100%;
-  }
-
   .contact-left p {
     font-size: 14px;
   }
@@ -788,15 +775,6 @@ form textarea:focus-visible {
   .copyright {
     font-size: 14px;
   }
-}
-
-#msg {
-  color: #61b752;
-  display: block;
-}
-
-#msg.error {
-  color: #ff6b6b;
 }
 
 /* ------blog wall------------ */

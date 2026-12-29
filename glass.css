@@ -41,7 +41,6 @@ body::before {
 .post,
 .note,
 .contact-left,
-.contact-right,
 #wall-form,
 .tab-titles,
 .social-icons a,
@@ -56,7 +55,6 @@ body::before {
 
 .about-col-2,
 .contact-left,
-.contact-right,
 #wall-form {
   padding: clamp(22px, 4vw, 50px);
   border-radius: 32px;
@@ -98,6 +96,10 @@ nav::before {
 }
 
 @media only screen and (min-width: 951px) {
+  .contact-left {
+    flex: 0 1 480px;
+  }
+
   nav ul li {
     margin: 0 2px;
   }
@@ -274,6 +276,10 @@ nav::before {
   margin-top: 30px;
 }
 
+.contact-left .btn {
+  margin-bottom: 0;
+}
+
 .contact-left p:first-child {
   margin-top: 0;
 }
@@ -318,7 +324,6 @@ form textarea::placeholder {
 @media only screen and (max-width: 600px) {
   .about-col-2,
   .contact-left,
-  .contact-right,
   #wall-form {
     border-radius: 26px;
   }

@@ -123,12 +123,10 @@ form textarea::placeholder {
   color: #756d6a;
 }
 
-#msg,
 #wall-msg {
   color: #2c7a1f;
 }
 
-#msg.error,
 #wall-msg.error {
   color: #b3261e;
 }
