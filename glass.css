@@ -1,0 +1,364 @@
+/* Liquid glass theme. Loaded after STYLE.CSS; remove its <link> and glass.js
+   from index.html to go back to the plain design. */
+:root {
+  --shine: radial-gradient(260px circle at var(--mx, -400px) var(--my, -400px), rgba(255, 255, 255, 0.16), transparent);
+  --glass: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.04) 45%, rgba(255, 255, 255, 0.09));
+  --glass-red: linear-gradient(135deg, rgba(255, 90, 140, 0.6), rgba(255, 0, 79, 0.45) 45%, rgba(255, 60, 115, 0.55));
+  --glass-dark: linear-gradient(135deg, rgba(40, 36, 40, 0.6), rgba(12, 10, 12, 0.6));
+  --glass-solid: #232023;
+  --blur: blur(10px) saturate(170%);
+  --rim: rgba(255, 255, 255, 0.18);
+  --depth:
+    inset 0 1px 1px rgba(255, 255, 255, 0.4), inset 0 -1px 1px rgba(255, 255, 255, 0.12),
+    inset 0 0 22px rgba(255, 255, 255, 0.05), 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+html {
+  scroll-padding-top: 100px;
+}
+
+/* Soft lights behind the waves give the glass something to pick up */
+body::before {
+  background:
+    url(waves-wide.svg) center / cover no-repeat,
+    radial-gradient(circle at 85% 20%, rgba(255, 0, 79, 0.3), transparent 42%),
+    radial-gradient(circle at 8% 75%, rgba(200, 120, 60, 0.24), transparent 40%),
+    radial-gradient(circle at 70% 95%, rgba(150, 0, 80, 0.28), transparent 38%);
+}
+
+@media (orientation: portrait) {
+  body::before {
+    background-image:
+      url(waves-tall.svg), radial-gradient(circle at 95% 15%, rgba(255, 0, 79, 0.32), transparent 50%),
+      radial-gradient(circle at 0% 60%, rgba(200, 120, 60, 0.24), transparent 45%),
+      radial-gradient(circle at 80% 100%, rgba(150, 0, 80, 0.3), transparent 45%);
+  }
+}
+
+/* ------glass surfaces------------ */
+.about-col-2,
+.services-list div,
+.post,
+.note,
+.contact-left,
+.contact-right,
+#wall-form,
+.tab-titles,
+.social-icons a,
+.btn,
+.btnn2 {
+  background: var(--shine), var(--glass);
+  border: 1px solid var(--rim);
+  box-shadow: var(--depth);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+}
+
+.about-col-2,
+.contact-left,
+.contact-right,
+#wall-form {
+  padding: clamp(22px, 4vw, 50px);
+  border-radius: 32px;
+}
+
+#about,
+#blog,
+.contact-left p a {
+  color: #cfcfcf;
+}
+
+/* ------menu bar------------ */
+nav {
+  top: 14px;
+  left: 5%;
+  width: 90%;
+  padding: 8px 14px 8px 12px;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* The glass sits on its own layer so the drop-down can blur the page too */
+nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid var(--rim);
+  border-radius: 999px;
+  background: var(--shine), var(--glass-dark);
+  box-shadow: var(--depth);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
+}
+
+.menu-btn {
+  margin-right: 0;
+}
+
+@media only screen and (min-width: 951px) {
+  nav ul li {
+    margin: 0 2px;
+  }
+
+  nav ul li a {
+    display: block;
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 16px;
+    transition: background 0.3s;
+  }
+
+  nav ul li a:hover {
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  nav ul li a::after {
+    display: none;
+  }
+}
+
+@media only screen and (max-width: 950px) {
+  nav ul {
+    top: calc(100% + 10px);
+    right: 0;
+    padding: 10px;
+    border-color: var(--rim);
+    border-radius: 26px;
+    background: var(--glass-dark);
+    box-shadow: var(--depth);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+  }
+
+  nav ul li a {
+    border-radius: 16px;
+  }
+
+  nav ul li a:hover {
+    background: rgba(255, 255, 255, 0.16);
+  }
+}
+
+/* ------buttons------------ */
+.btn,
+.btnn2 {
+  border-radius: 999px;
+  transition:
+    transform 0.3s,
+    background 0.3s;
+}
+
+.btn.btn-solid,
+.btn:hover,
+.btn.btn-solid:hover,
+.btnn2:hover {
+  background: var(--shine), var(--glass-red);
+}
+
+.btn:hover,
+.btnn2:not(:disabled):hover {
+  transform: translateY(-2px) scale(1.03);
+}
+
+/* ------tabs------------ */
+.tab-titles {
+  width: fit-content;
+  max-width: 100%;
+  padding: 6px;
+  border-radius: 28px;
+  margin: 28px 0;
+}
+
+.tab-links {
+  margin: 0;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 16px;
+  transition: background 0.3s;
+}
+
+.tab-links:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.tab-links.active-link {
+  background: var(--glass-red);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45);
+}
+
+.tab-links::after {
+  display: none;
+}
+
+/* ------cards------------ */
+.services-list div,
+.post,
+.note {
+  border-radius: 28px;
+}
+
+.services-list div:hover {
+  background: var(--shine), var(--glass-red);
+}
+
+.note {
+  border-left: 3px solid #ff004f;
+}
+
+.work,
+.work img {
+  border-radius: 28px;
+}
+
+.work {
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+/* Bright glass edge drawn over the picture */
+.work::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--rim);
+  border-radius: 28px;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.45),
+    inset 0 0 22px rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.work-cover {
+  background: var(--shine), var(--glass);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+}
+
+.layer {
+  border-radius: 28px;
+  background: linear-gradient(rgba(20, 10, 14, 0.7), rgba(150, 0, 48, 0.65));
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  backdrop-filter: blur(12px) saturate(160%);
+}
+
+.layer a {
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: inset 0 -2px 6px rgba(255, 0, 79, 0.2), 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+@media (hover: none) {
+  .work .layer,
+  .work:hover .layer,
+  .work:focus-within .layer {
+    border-top: 1px solid var(--rim);
+    border-radius: 24px 24px 28px 28px;
+    background: linear-gradient(rgba(20, 10, 14, 0.6), rgba(150, 0, 48, 0.6));
+  }
+}
+
+/* ------contact and forms------------ */
+#contact .row {
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.contact-left p:first-child {
+  margin-top: 0;
+}
+
+.social-icons a {
+  width: 48px;
+  height: 48px;
+  margin-right: 10px;
+  border-radius: 50%;
+  font-size: 22px;
+  line-height: 46px;
+  text-align: center;
+}
+
+form input,
+form textarea {
+  border: 1px solid var(--rim);
+  border-radius: 18px;
+  background: rgba(0, 0, 0, 0.28);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+form input::placeholder,
+form textarea::placeholder {
+  color: #b5b5b5;
+}
+
+#wall-form {
+  margin-top: 50px;
+}
+
+#wall-form .wall-title {
+  margin-top: 0;
+}
+
+.copyright {
+  margin-top: 40px;
+  border-top: 1px solid var(--rim);
+  background: var(--glass);
+}
+
+@media only screen and (max-width: 600px) {
+  .about-col-2,
+  .contact-left,
+  .contact-right,
+  #wall-form {
+    border-radius: 26px;
+  }
+
+  .container {
+    padding-right: 6%;
+    padding-left: 6%;
+  }
+
+  .services-list div,
+  .post,
+  .note {
+    padding: 28px;
+  }
+
+  .tab-links {
+    padding: 8px 13px;
+    font-size: 14px;
+  }
+}
+
+/* Bends the lines behind the glass. glass.js adds this class only where the
+   browser can do it; everywhere else the plain blur above is used. */
+.liquid .services-list div,
+.liquid .header-buttons .btn {
+  backdrop-filter: url(#liquid) blur(3px) saturate(180%);
+}
+
+.liquid nav::before {
+  backdrop-filter: url(#liquid) blur(12px) saturate(180%);
+}
+
+/* Solid panels for people who ask for less transparency, and old browsers */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass: linear-gradient(var(--glass-solid), var(--glass-solid));
+    --glass-dark: linear-gradient(var(--glass-solid), var(--glass-solid));
+    --glass-red: linear-gradient(#d10041, #d10041);
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --glass-dark: linear-gradient(var(--glass-solid), var(--glass-solid));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover,
+  .btnn2:not(:disabled):hover,
+  .services-list div:hover {
+    transform: none;
+  }
+}

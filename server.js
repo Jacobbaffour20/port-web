@@ -34,6 +34,7 @@ function loadFiles(root) {
   }
   add("blog.js");
   add("admin.js");
+  add("glass.js");
   const walk = (dir) => {
     for (const entry of fs.readdirSync(path.join(root, dir), { withFileTypes: true })) {
       const rel = path.join(dir, entry.name);
