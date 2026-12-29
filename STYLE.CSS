@@ -1,3 +1,38 @@
+@font-face {
+  font-family: "Poppins";
+  font-weight: 300;
+  font-display: swap;
+  src: url(vendor/poppins/poppins-latin-300-normal.woff2) format("woff2");
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-weight: 400;
+  font-display: swap;
+  src: url(vendor/poppins/poppins-latin-400-normal.woff2) format("woff2");
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-weight: 500;
+  font-display: swap;
+  src: url(vendor/poppins/poppins-latin-500-normal.woff2) format("woff2");
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-weight: 600;
+  font-display: swap;
+  src: url(vendor/poppins/poppins-latin-600-normal.woff2) format("woff2");
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-weight: 700;
+  font-display: swap;
+  src: url(vendor/poppins/poppins-latin-700-normal.woff2) format("woff2");
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -7,6 +42,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
 
 body {
@@ -22,10 +58,14 @@ img {
 
 #header {
   width: 100%;
-  height: 100vh;
-  background-image: url(PICS/bg.png);
-  background-size: cover;
-  background-position: center;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: radial-gradient(circle at 80% 40%, rgba(255, 0, 79, 0.35), transparent 55%);
+}
+
+#header .container {
+  width: 100%;
 }
 
 .container {
@@ -48,8 +88,14 @@ nav {
   transition: background 0.3s;
 }
 .logo {
-  width: 140px;
-  border-radius: 0.4cm;
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.logo span {
+  color: #ff004f;
 }
 
 nav ul li {
@@ -81,7 +127,7 @@ nav ul li a:hover::after {
 }
 
 .header-text {
-  margin-top: 20%;
+  margin-top: 80px;
   font-size: 30px;
 }
 
@@ -96,7 +142,7 @@ nav ul li a:hover::after {
 
 /*--------------about---------------*/
 #about {
-  padding: 80px;
+  padding: 50px 0;
   color: #ababab;
 }
 
@@ -105,17 +151,8 @@ nav ul li a:hover::after {
   justify-content: space-between;
 }
 
-.about-col-1 {
-  flex-basis: 35%;
-}
-
-.about-col-1 img {
-  width: 100%;
-  border-radius: 15px;
-}
-
 .about-col-2 {
-  flex-basis: 60%;
+  flex-basis: 100%;
 }
 
 .sub-title {
@@ -130,7 +167,7 @@ nav ul li a:hover::after {
 }
 
 .tab-links {
-  margin: 50px;
+  margin: 10px 40px 10px 0;
   font-size: 18px;
   font-weight: 500;
   cursor: pointer;
@@ -145,10 +182,6 @@ nav ul li a:hover::after {
   background-color: #333;
   /* Slightly lighter black for hover effect */
 }
-
-/* .active-link {
-    background-color: #555;
-    /* Different shade for active link */
 
 .tab-links::after {
   content: "";
@@ -171,7 +204,7 @@ nav ul li a:hover::after {
 }
 
 .tab-contents ul li span {
-  color: #b54769;
+  color: #ff4d84;
   font-size: 14px;
 }
 
@@ -185,7 +218,7 @@ nav ul li a:hover::after {
 
 /* ------services--------- */
 
-#sevices {
+#services {
   padding: 30px 0;
 }
 
@@ -212,7 +245,7 @@ nav ul li a:hover::after {
   margin-bottom: 30px;
 }
 
-.services-list div h2 {
+.services-list div h3 {
   font-size: 30px;
   font-weight: 500;
   margin-bottom: 15px;
@@ -232,7 +265,7 @@ nav ul li a:hover::after {
 }
 
 /* ---------------portfolio--------------- */
-.portfolio {
+#portfolio {
   padding: 50px 0;
 }
 
@@ -250,14 +283,17 @@ nav ul li a:hover::after {
 }
 
 .work img {
-  width: 50%;
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  object-position: top;
   border-radius: 10px;
   display: block;
   transition: transform 0.5s;
 }
 
 .layer {
-  width: 50%;
+  width: 100%;
   height: 0%;
   background: linear-gradient(rgba(0, 0, 0, 0.6), #ff004f);
   border-radius: 10px;
@@ -270,6 +306,7 @@ nav ul li a:hover::after {
   justify-content: center;
   flex-direction: column;
   padding: 0 40px;
+  text-align: center;
   font-size: 14px;
   transition: height 0.5s;
 }
@@ -292,13 +329,37 @@ nav ul li a:hover::after {
   text-align: center;
 }
 
-.work:hover img {
+.work:hover img,
+.work:focus-within img {
   transform: scale(1.1);
 }
 
-.work:hover .layer {
+.work:hover .layer,
+.work:focus-within .layer {
   height: 100%;
-  width: 52.5%;
+}
+
+/* Touch screens cannot hover, so keep the project details visible */
+@media (hover: none) {
+  .work .layer,
+  .work:hover .layer,
+  .work:focus-within .layer {
+    height: auto;
+    padding: 15px 20px;
+    background: linear-gradient(rgba(0, 0, 0, 0.75), #ff004f);
+    border-radius: 0 0 10px 10px;
+  }
+
+  .work .layer h3 {
+    margin-bottom: 5px;
+  }
+
+  .work .layer a {
+    margin-top: 10px;
+    width: 44px;
+    height: 44px;
+    line-height: 44px;
+  }
 }
 
 .btn {
@@ -325,8 +386,20 @@ nav ul li a:hover::after {
   flex-basis: 60%;
 }
 
-contact-left p {
+.contact-left p {
+  display: flex;
+  align-items: center;
   margin-top: 30px;
+}
+
+.contact-left p a {
+  color: #ababab;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.contact-left p a:hover {
+  color: #ff004f;
 }
 
 .contact-left p i {
@@ -365,17 +438,15 @@ form input,
 form textarea {
   width: 100%;
   border: 0;
-  outline: none;
   background: #262626;
+  color: #ffffff;
   padding: 15px;
   margin: 15px 0;
-  counter-reset: white;
   font-size: 18px;
   border-radius: 6px;
 }
 
 .btnn2 {
-  display: inline-block;
   display: block;
   margin: 50px auto;
   width: fit-content;
@@ -393,10 +464,20 @@ form textarea {
 }
 
 form .btnn2 {
-  padding: 14px;
+  padding: 14px 50px;
   font-size: 18px;
-  margin-top: 20px;
+  margin: 20px 0;
   cursor: pointer;
+}
+
+form .btnn2:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+form input:focus-visible,
+form textarea:focus-visible {
+  outline: 2px solid #ff004f;
 }
 
 .copyright {
@@ -413,27 +494,26 @@ form .btnn2 {
 }
 
 /* --------------css for small screen-------------- */
-nav .fa-solid {
+.menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+nav ul li.menu-close {
   display: none;
 }
 
-@media only screen and (max-width: 600px) {
-  #header {
-    background-image: url(PICS/bg\ -\ Copy.png);
+@media only screen and (max-width: 850px) {
+  .row {
+    flex-direction: column;
   }
 
-  .header-text {
-    margin-top: 35vh;
-    font-size: 15px;
-  }
-
-  .header-text h1 {
-    font-size: 30px;
-  }
-
-  nav .fa-solid {
+  .menu-btn {
     display: block;
-    font-size: 25px;
   }
 
   nav ul {
@@ -445,7 +525,15 @@ nav .fa-solid {
     height: 100vh;
     padding-top: 50px;
     z-index: 2;
-    transition: right 0.5s;
+    visibility: hidden;
+    transition:
+      right 0.5s,
+      visibility 0.5s;
+  }
+
+  nav ul.open {
+    right: 0;
+    visibility: visible;
   }
 
   nav ul li {
@@ -453,11 +541,26 @@ nav .fa-solid {
     margin: 25px;
   }
 
-  nav ul .fa-solid {
+  nav ul li a::after {
+    background: #ffffff;
+  }
+
+  nav ul li.menu-close {
+    display: block;
     position: absolute;
-    top: 25px;
+    top: 20px;
     left: 25px;
-    cursor: pointer;
+    margin: 0;
+  }
+}
+
+@media only screen and (max-width: 600px) {
+  .header-text {
+    font-size: 15px;
+  }
+
+  .header-text h1 {
+    font-size: 30px;
   }
 
   .sub-title {
@@ -465,20 +568,7 @@ nav .fa-solid {
   }
 
   #about {
-    padding: 40px 20px;
-  }
-
-  .row {
-    flex-direction: column;
-  }
-
-  .about-col-1,
-  .about-col-2 {
-    flex-basis: 100%;
-  }
-
-  .about-col-1 {
-    margin-bottom: 30px;
+    padding: 40px 0;
   }
 
   .tab-titles {
@@ -490,21 +580,13 @@ nav .fa-solid {
     font-size: 16px;
   }
 
-  .work img {
-    width: 100%;
-  }
-
-  .layer {
-    width: 100%;
-  }
-
-  .work:hover .layer {
-    width: 100%;
-  }
-
   .contact-left,
   .contact-right {
     flex-basis: 100%;
+  }
+
+  .contact-left p {
+    font-size: 14px;
   }
 
   .copyright {
@@ -514,6 +596,9 @@ nav .fa-solid {
 
 #msg {
   color: #61b752;
-  margin-top: -40px;
   display: block;
+}
+
+#msg.error {
+  color: #ff6b6b;
 }
