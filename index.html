@@ -303,15 +303,6 @@
                     </div>
                     <a href="JACOB_GYAMFI_CV.pdf" download class="btn btn2">Download CV</a>
                 </div>
-                <div class="contact-right">
-                    <form name="submit-to-google-sheet">
-                        <input type="text" name="Name" placeholder="Your Name" aria-label="Your name" autocomplete="name" required>
-                        <input type="email" name="email" placeholder="Your Email" aria-label="Your email" autocomplete="email" required>
-                        <textarea name="Message" rows="6" placeholder="Your Message" aria-label="Your message" required></textarea>
-                        <button type="submit" class="btnn2">Submit</button>
-                    </form>
-                    <span id="msg" role="status"></span>
-                </div>
             </div>
         </div>
         <div class="copyright">
@@ -365,45 +356,6 @@
         sidemenuLinks.forEach(function (link) {
             link.addEventListener("click", closemenu);
         });
-    </script>
-
-
-    <script>
-        const scriptURL = 'https://script.google.com/macros/s/AKfycbwRZMoh1P0jDQOVL-J-n3W_XeesOn8UlRxRRFVa6ZOErpwCxwJlSjd3_PiOytkWPw/exec'
-        const form = document.forms['submit-to-google-sheet']
-        const msg = document.getElementById("msg")
-
-        const submitButton = form.querySelector("button[type='submit']")
-        let msgTimer
-
-        function showMessage(text, isError) {
-            clearTimeout(msgTimer)
-            msg.textContent = text
-            msg.classList.toggle("error", isError)
-            if (!isError) {
-                msgTimer = setTimeout(() => { msg.textContent = "" }, 5000)
-            }
-        }
-
-        form.addEventListener('submit', e => {
-            e.preventDefault()
-            submitButton.disabled = true
-            submitButton.textContent = "Sending..."
-            fetch(scriptURL, { method: 'POST', body: new FormData(form) })
-                .then(response => {
-                    if (!response.ok) throw new Error("HTTP " + response.status)
-                    showMessage("Message sent successfully", false)
-                    form.reset()
-                })
-                .catch(error => {
-                    console.error('Error!', error.message)
-                    showMessage("Sorry, your message could not be sent. Please email me instead.", true)
-                })
-                .finally(() => {
-                    submitButton.disabled = false
-                    submitButton.textContent = "Submit"
-                })
-        })
     </script>
     <script src="blog.js"></script>
     <script src="glass.js"></script>

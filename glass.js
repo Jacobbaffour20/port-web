@@ -3,7 +3,7 @@
     if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
     // A highlight that follows the pointer across each glass surface.
-    var surfaces = "nav, .btn, .btnn2, .services-list div, .post, .note, .about-col-2, .contact-left, .contact-right, #wall-form, .work-cover";
+    var surfaces = "nav, .btn, .btnn2, .services-list div, .post, .note, .about-col-2, .contact-left, #wall-form, .work-cover";
     document.addEventListener("pointermove", function (event) {
         var surface = event.target.closest(surfaces);
         if (!surface) return;
