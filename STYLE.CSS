@@ -88,10 +88,20 @@ nav {
   transition: background 0.3s;
 }
 .logo {
+  display: flex;
+  align-items: center;
   color: #ffffff;
   font-size: 28px;
   font-weight: 700;
   text-decoration: none;
+}
+
+.logo img {
+  width: 44px;
+  height: 44px;
+  margin-right: 12px;
+  border-radius: 50%;
+  border: 2px solid #ff004f;
 }
 
 .logo span {
