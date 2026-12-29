@@ -64,15 +64,65 @@ img {
   position: relative;
 }
 
-#header::before {
+#header {
+  --photo-x: 72%;
+  --photo-height: calc(100% - 95px);
+  --disc: min(40vw, 72vh);
+  z-index: 100; /* Keeps the fixed menu above the rest of the page */
+  overflow: hidden;
+  background: radial-gradient(circle at var(--photo-x) 55%, rgba(255, 0, 79, 0.28), transparent 45%);
+}
+
+.header-photo {
+  position: absolute;
+  left: var(--photo-x);
+  bottom: 0;
+  height: var(--photo-height);
+  transform: translateX(-50%);
+  z-index: -1;
+}
+
+/* Red disc and thin ring behind the photo */
+.header-photo::before,
+.header-photo::after {
   content: "";
   position: absolute;
-  inset: 0 0 0 45%;
+  left: 50%;
+  top: 54%;
+  width: var(--disc);
+  height: var(--disc);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
   z-index: -1;
-  background:
-    linear-gradient(to top, #000000, transparent 25%),
-    linear-gradient(to right, #000000, rgba(0, 0, 0, 0.25) 55%, rgba(0, 0, 0, 0.45)),
-    url(hero.jpg) center top / cover no-repeat;
+}
+
+.header-photo::before {
+  background: linear-gradient(160deg, #ff004f, #5c001d 85%);
+}
+
+.header-photo::after {
+  border: 1px solid rgba(255, 0, 79, 0.5);
+  width: calc(var(--disc) * 1.14);
+  height: calc(var(--disc) * 1.14);
+}
+
+.header-photo img {
+  display: block;
+  width: auto;
+  max-width: none;
+  height: 100%;
+  -webkit-mask-image: linear-gradient(to top, transparent, #000000 22%);
+  mask-image: linear-gradient(to top, transparent, #000000 22%);
+}
+
+/* Fades the section into the black page below */
+#header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 22%;
+  background: linear-gradient(to top, #000000, transparent);
+  z-index: -1;
 }
 
 #header .container {
@@ -149,12 +199,30 @@ nav ul li a:hover::after {
 
 .header-text {
   margin-top: 80px;
-  font-size: 30px;
+}
+
+.header-text p {
+  color: #d0d0d0;
+  font-size: 20px;
+  letter-spacing: 3px;
 }
 
 .header-text h1 {
-  font-size: 60px;
-  margin-top: 20px;
+  font-size: clamp(48px, 5.5vw, 84px);
+  line-height: 1.2;
+  margin-top: 15px;
+}
+
+.header-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.header-buttons .btn {
+  margin: 0;
+  padding: 14px 32px;
 }
 
 .header-text h1 span {
@@ -447,6 +515,14 @@ nav ul li a:hover::after {
   background: #ff004f;
 }
 
+.btn.btn-solid {
+  background: #ff004f;
+}
+
+.btn.btn-solid:hover {
+  background: #d10041;
+}
+
 /* ------contact------------ */
 .contact-left {
   flex-basis: 35%;
@@ -632,43 +708,74 @@ form textarea:focus-visible {
   }
 }
 
-/* Tall screens: the photo fills the section and the text sits below the face */
+/* Tall screens: the photo is centred and the text sits below the face */
 @media only screen and (orientation: portrait) {
   #header {
+    --photo-x: 50%;
+    --photo-height: 66%;
+    --disc: min(78vw, 46vh);
     align-items: flex-end;
   }
 
-  #header::before {
-    left: 0;
-    background:
-      linear-gradient(to top, #000000 10%, rgba(0, 0, 0, 0.7) 45%, rgba(0, 0, 0, 0.15) 75%),
-      url(hero.jpg) center top / cover no-repeat;
+  .header-text {
+    margin-bottom: 50px;
+  }
+
+  .header-photo {
+    top: 90px;
+    bottom: auto;
+  }
+
+  #header::after {
+    height: 62%;
+    background: linear-gradient(to top, #000000 45%, transparent);
   }
 }
 
 /* Phones held sideways */
 @media only screen and (orientation: landscape) and (max-height: 500px) {
-  .header-text {
-    font-size: 16px;
+  .header-text p {
+    font-size: 13px;
   }
 
   .header-text h1 {
     margin-top: 5px;
-    font-size: 34px;
+    font-size: 32px;
   }
 
-  .header-text .btn {
-    margin: 20px 0;
+  .header-buttons {
+    margin-top: 18px;
+  }
+
+  .header-buttons .btn {
+    padding: 9px 18px;
+    font-size: 14px;
   }
 }
 
 @media only screen and (max-width: 600px) {
   .header-text {
-    font-size: 15px;
+    margin-bottom: 25px;
+  }
+
+  .header-text p {
+    font-size: 13px;
+    letter-spacing: 2px;
   }
 
   .header-text h1 {
-    font-size: 30px;
+    margin-top: 8px;
+    font-size: 38px;
+  }
+
+  .header-buttons {
+    gap: 12px;
+    margin-top: 22px;
+  }
+
+  .header-buttons .btn {
+    padding: 12px 20px;
+    font-size: 15px;
   }
 
   .sub-title {
