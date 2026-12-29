@@ -163,6 +163,7 @@ nav ul li a:hover::after {
 
 .tab-titles {
   display: flex;
+  flex-wrap: wrap;
   margin: 20px 0 40px;
 }
 
@@ -206,6 +207,10 @@ nav ul li a:hover::after {
 .tab-contents ul li span {
   color: #ff4d84;
   font-size: 14px;
+}
+
+.tab-contents ul li a {
+  color: #ffffff;
 }
 
 .tab-contents {
@@ -292,6 +297,23 @@ nav ul li a:hover::after {
   transition: transform 0.5s;
 }
 
+.work-cover {
+  height: 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  background: linear-gradient(135deg, #262626, #4d0018);
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.work-cover i {
+  font-size: 70px;
+  color: #ff004f;
+}
+
 .layer {
   width: 100%;
   height: 0%;
@@ -339,8 +361,35 @@ nav ul li a:hover::after {
   height: 100%;
 }
 
+.work-cover i,
+.work-cover span {
+  transition: opacity 0.3s;
+}
+
+.work:hover .work-cover i,
+.work:hover .work-cover span,
+.work:focus-within .work-cover i,
+.work:focus-within .work-cover span {
+  opacity: 0;
+}
+
 /* Touch screens cannot hover, so keep the project details visible */
 @media (hover: none) {
+  .work-cover {
+    height: 280px;
+    padding-bottom: 130px;
+  }
+
+  .work-cover span {
+    display: none;
+  }
+
+  .work .work-cover i,
+  .work:hover .work-cover i,
+  .work:focus-within .work-cover i {
+    opacity: 1;
+  }
+
   .work .layer,
   .work:hover .layer,
   .work:focus-within .layer {
