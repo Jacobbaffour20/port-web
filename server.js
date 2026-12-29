@@ -12,7 +12,7 @@ const TYPES = {
   ".css": "text/css; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".png": "image/png",
-  ".jpg": "image/jpeg",
+  ".webp": "image/webp",
   ".pdf": "application/pdf",
   ".woff2": "font/woff2",
   ".txt": "text/plain; charset=utf-8",
@@ -30,7 +30,7 @@ function loadFiles(root) {
     });
   };
   for (const name of fs.readdirSync(root)) {
-    if (/\.(html|css|png|jpg|pdf)$/i.test(name)) add(name);
+    if (/\.(html|css|png|webp|pdf)$/i.test(name)) add(name);
   }
   add("blog.js");
   add("admin.js");
