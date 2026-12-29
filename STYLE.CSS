@@ -61,68 +61,9 @@ img {
   min-height: 100vh;
   display: flex;
   align-items: center;
-  position: relative;
-}
-
-#header {
-  --photo-x: 72%;
-  --photo-height: calc(100% - 95px);
-  --disc: min(40vw, 72vh);
-  z-index: 100; /* Keeps the fixed menu above the rest of the page */
-  overflow: hidden;
-  background: radial-gradient(circle at var(--photo-x) 55%, rgba(255, 0, 79, 0.28), transparent 45%);
-}
-
-.header-photo {
-  position: absolute;
-  left: var(--photo-x);
-  bottom: 0;
-  height: var(--photo-height);
-  transform: translateX(-50%);
-  z-index: -1;
-}
-
-/* Red disc and thin ring behind the photo */
-.header-photo::before,
-.header-photo::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 54%;
-  width: var(--disc);
-  height: var(--disc);
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  z-index: -1;
-}
-
-.header-photo::before {
-  background: linear-gradient(160deg, #ff004f, #5c001d 85%);
-}
-
-.header-photo::after {
-  border: 1px solid rgba(255, 0, 79, 0.5);
-  width: calc(var(--disc) * 1.14);
-  height: calc(var(--disc) * 1.14);
-}
-
-.header-photo img {
-  display: block;
-  width: auto;
-  max-width: none;
-  height: 100%;
-  -webkit-mask-image: linear-gradient(to top, transparent, #000000 22%);
-  mask-image: linear-gradient(to top, transparent, #000000 22%);
-}
-
-/* Fades the section into the black page below */
-#header::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 22%;
-  background: linear-gradient(to top, #000000, transparent);
-  z-index: -1;
+  background:
+    linear-gradient(to top, #000000, transparent 25%),
+    radial-gradient(circle at 80% 45%, rgba(255, 0, 79, 0.35), transparent 55%);
 }
 
 #header .container {
@@ -705,30 +646,6 @@ form textarea:focus-visible {
 
   nav ul li a::after {
     display: none;
-  }
-}
-
-/* Tall screens: the photo is centred and the text sits below the face */
-@media only screen and (orientation: portrait) {
-  #header {
-    --photo-x: 50%;
-    --photo-height: 66%;
-    --disc: min(78vw, 46vh);
-    align-items: flex-end;
-  }
-
-  .header-text {
-    margin-bottom: 50px;
-  }
-
-  .header-photo {
-    top: 90px;
-    bottom: auto;
-  }
-
-  #header::after {
-    height: 62%;
-    background: linear-gradient(to top, #000000 45%, transparent);
   }
 }
 

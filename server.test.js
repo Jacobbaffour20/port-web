@@ -92,7 +92,7 @@ test("bad messages, bots and floods are turned away", async (t) => {
 
 test("only public files are served", async (t) => {
   const { call } = await start(t);
-  for (const url of ["/", "/STYLE.CSS", "/admin", "/blog.js", "/hero.webp", "/JACOB_GYAMFI_CV.pdf", "/Screenshot%202025-04-02%20010939.png", "/vendor/fontawesome/css/all.min.css"]) {
+  for (const url of ["/", "/STYLE.CSS", "/admin", "/blog.js", "/JACOB_GYAMFI_CV.pdf", "/Screenshot%202025-04-02%20010939.png", "/vendor/fontawesome/css/all.min.css"]) {
     assert.equal((await call("GET", url)).status, 200, url);
   }
   for (const url of ["/server.js", "/drafts.js", "/package.json", "/data/blog.db", "/.git/config", "/vendor/..%2fserver.js", "/api/nope"]) {
