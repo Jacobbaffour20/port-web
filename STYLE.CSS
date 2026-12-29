@@ -556,7 +556,7 @@ nav ul li.menu-close {
   display: none;
 }
 
-@media only screen and (max-width: 850px) {
+@media only screen and (max-width: 950px) {
   .row {
     flex-direction: column;
   }
@@ -650,4 +650,142 @@ nav ul li.menu-close {
 
 #msg.error {
   color: #ff6b6b;
+}
+
+/* ------blog wall------------ */
+[hidden] {
+  display: none !important;
+}
+
+#blog {
+  padding: 50px 0;
+  color: #ababab;
+}
+
+.wall-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.wall-title {
+  margin-top: 50px;
+  color: #ffffff;
+  font-size: 26px;
+  font-weight: 500;
+}
+
+.post,
+.note,
+.admin-card {
+  background: #262626;
+  padding: 30px;
+  border-radius: 10px;
+}
+
+.post p,
+.note p,
+.admin-card p {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.post h3,
+.note h3,
+.admin-card h3 {
+  color: #ffffff;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.post time,
+.note time {
+  display: block;
+  color: #ff4d84;
+  font-size: 13px;
+}
+
+.post p {
+  margin-top: 15px;
+  font-size: 15px;
+}
+
+.note {
+  border-left: 3px solid #ff004f;
+}
+
+.note h3 {
+  margin-top: 15px;
+  font-size: 16px;
+}
+
+#wall-form {
+  max-width: 700px;
+}
+
+.wall-extra {
+  position: absolute;
+  left: -9999px;
+}
+
+#wall-msg,
+#notice {
+  color: #61b752;
+}
+
+#wall-msg.error,
+#notice.error {
+  color: #ff6b6b;
+}
+
+/* ------blog admin------------ */
+.admin {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  color: #ababab;
+}
+
+.admin h1,
+.admin h2 {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.admin h2 {
+  margin: 40px 0 15px;
+  font-size: 22px;
+}
+
+.admin a {
+  color: #ffffff;
+}
+
+.admin-card {
+  margin-bottom: 20px;
+}
+
+.admin-card p {
+  margin: 10px 0 20px;
+}
+
+.admin-card form input,
+.admin-card form textarea {
+  background: #111111;
+}
+
+.small-btn {
+  margin: 0 10px 5px 0;
+  padding: 8px 18px;
+  border: 1px solid #ff004f;
+  border-radius: 6px;
+  background: none;
+  color: #ffffff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.small-btn:hover {
+  background: #ff004f;
 }

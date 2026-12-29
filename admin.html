@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Blog admin | Jacob Gyamfi</title>
+    <link rel="stylesheet" href="/STYLE.CSS">
+    <script src="/admin.js" defer></script>
+</head>
+
+<body>
+    <main class="container admin">
+        <h1>Blog admin</h1>
+        <p id="notice" role="status"></p>
+
+        <form id="login" hidden>
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" autocomplete="current-password" required>
+            <button type="submit" class="btnn2">Log in</button>
+        </form>
+
+        <div id="dashboard" hidden>
+            <p><a href="/">View site</a> <button type="button" id="logout" class="small-btn">Log out</button></p>
+
+            <h2>Messages waiting for approval</h2>
+            <div id="pending-messages"></div>
+
+            <h2>Write a post</h2>
+            <form id="new-post">
+                <input type="text" name="title" placeholder="Title" aria-label="Title" maxlength="120" required>
+                <textarea name="body" rows="7" placeholder="Write your post" aria-label="Post text" maxlength="5000" required></textarea>
+                <button type="submit" class="btnn2">Save as draft</button>
+            </form>
+
+            <h2>Drafts</h2>
+            <div id="draft-posts"></div>
+            <h2>Published posts</h2>
+            <div id="live-posts"></div>
+            <h2>Published messages</h2>
+            <div id="live-messages"></div>
+        </div>
+    </main>
+</body>
+
+</html>
