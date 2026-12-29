@@ -365,16 +365,6 @@ nav ul {
   overflow: hidden;
 }
 
-.work img {
-  width: 100%;
-  height: 380px;
-  object-fit: cover;
-  object-position: top;
-  border-radius: 10px;
-  display: block;
-  transition: transform 0.5s;
-}
-
 .work-cover {
   height: 380px;
   display: flex;
@@ -429,11 +419,6 @@ nav ul {
   text-align: center;
 }
 
-.work:hover img,
-.work:focus-within img {
-  transform: scale(1.1);
-}
-
 .work:hover .layer,
 .work:focus-within .layer {
   height: 100%;
@@ -454,8 +439,8 @@ nav ul {
 /* Touch screens cannot hover, so keep the project details visible */
 @media (hover: none) {
   .work-cover {
-    height: 280px;
-    padding-bottom: 130px;
+    height: 310px;
+    padding-bottom: 180px;
   }
 
   .work-cover span {
