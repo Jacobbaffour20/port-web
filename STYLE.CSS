@@ -186,8 +186,20 @@ nav ul {
   color: #ffffff;
 }
 
-.header-text {
+.intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
   margin-top: 80px;
+}
+
+.intro-photo {
+  flex: none;
+  width: clamp(150px, 24vw, 300px);
+  height: auto;
+  border: 4px solid #ff004f;
+  border-radius: 50%;
 }
 
 .header-text p {
@@ -712,7 +724,10 @@ form textarea:focus-visible {
 }
 
 @media only screen and (max-width: 600px) {
-  .header-text {
+  .intro {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 25px;
     margin-bottom: 25px;
   }
 

@@ -46,6 +46,11 @@ nav ul li a,
   color: var(--ink-soft);
 }
 
+.intro-photo {
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+}
+
 .logo span,
 .header-text h1 span,
 .tab-contents ul li span,
