@@ -23,9 +23,8 @@
                     <li><a href="#portfolio">Portfolio</a></li>
                     <li id="blog-link" hidden><a href="#blog">Blog</a></li>
                     <li><a href="#contact">Contact</a></li>
-                    <li class="menu-close"><button type="button" class="menu-btn" aria-label="Close menu" onclick="closemenu()"><i class="fa-solid fa-xmark"></i></button></li>
                 </ul>
-                <button type="button" class="menu-btn menu-open" aria-label="Open menu" aria-controls="sidemenu" aria-expanded="false" onclick="openmenu()"><i class="fa-solid fa-bars"></i></button>
+                <button type="button" class="menu-btn" aria-label="Open menu" aria-controls="sidemenu" aria-expanded="false" onclick="togglemenu()"><i class="fa-solid fa-bars"></i></button>
             </nav>
             <div class="header-text">
                 <p>GRADUATE ENGINEER - CSE</p>
@@ -328,15 +327,28 @@
 
     <script>
         var sidemenu = document.getElementById("sidemenu");
-        var menuButton = document.querySelector(".menu-open");
-        function openmenu() {
-            sidemenu.classList.add("open");
-            menuButton.setAttribute("aria-expanded", "true");
+        var menuButton = document.querySelector(".menu-btn");
+        function setmenu(open) {
+            sidemenu.classList.toggle("open", open);
+            menuButton.setAttribute("aria-expanded", open);
+            menuButton.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+            menuButton.firstElementChild.className = open ? "fa-solid fa-xmark" : "fa-solid fa-bars";
+        }
+        function togglemenu() {
+            setmenu(!sidemenu.classList.contains("open"));
         }
         function closemenu() {
-            sidemenu.classList.remove("open");
-            menuButton.setAttribute("aria-expanded", "false");
+            setmenu(false);
         }
+        document.addEventListener("click", function (event) {
+            if (!event.target.closest("nav")) closemenu();
+        });
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape" && sidemenu.classList.contains("open")) {
+                closemenu();
+                menuButton.focus();
+            }
+        });
 
         var sidemenuLinks = sidemenu.querySelectorAll("li a");
         sidemenuLinks.forEach(function (link) {
