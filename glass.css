@@ -353,13 +353,57 @@ form textarea::placeholder {
 
 /* Bends the lines behind the glass. glass.js adds this class only where the
    browser can do it; everywhere else the plain blur above is used. */
-.liquid .services-list div,
-.liquid .header-buttons .btn {
-  backdrop-filter: url(#liquid) blur(3px) saturate(180%);
+@media (min-width: 601px) {
+  .liquid .services-list div,
+  .liquid .header-buttons .btn {
+    backdrop-filter: url(#liquid) blur(3px) saturate(180%);
+  }
+
+  .liquid nav::before {
+    backdrop-filter: url(#liquid) blur(12px) saturate(180%);
+  }
 }
 
-.liquid nav::before {
-  backdrop-filter: url(#liquid) blur(12px) saturate(180%);
+/* Phones and touch screens: every blurred panel is redrawn on each frame of a
+   scroll, so only the menu bar and drop-down keep a live blur. The rest get a
+   dark tint that quiets the wave lines behind the text instead. */
+@media (max-width: 600px), (hover: none) {
+  :root {
+    --blur: none;
+  }
+
+  .about-col-2,
+  .services-list div,
+  .services-list div:hover,
+  .post,
+  .note,
+  .contact-left,
+  #wall-form,
+  .work-cover,
+  .btn {
+    background-color: rgba(16, 12, 15, 0.7);
+  }
+
+  /* The glow the blur used to pick up from the lights, painted on instead */
+  .about-col-2,
+  .services-list div:not(:hover),
+  .post,
+  .note,
+  .contact-left,
+  #wall-form,
+  .work-cover {
+    background-image:
+      radial-gradient(circle at 100% 0%, rgba(255, 0, 79, 0.24), transparent 60%),
+      radial-gradient(circle at 0% 75%, rgba(200, 120, 60, 0.16), transparent 55%), var(--glass);
+  }
+
+  .work .layer,
+  .work:hover .layer,
+  .work:focus-within .layer {
+    background: linear-gradient(rgba(24, 12, 17, 0.86), rgba(112, 4, 42, 0.86));
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 
 /* Solid panels for people who ask for less transparency, and old browsers */
