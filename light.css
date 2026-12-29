@@ -1,0 +1,168 @@
+/* Light theme, laid over STYLE.CSS by theme.js */
+:root {
+  --ink: #1d1a1c;
+  --ink-soft: #55504f;
+  --accent: #d10041;
+  --card: #ffffff;
+  --line: #e4ddd8;
+  --shadow: 0 10px 30px rgba(70, 45, 35, 0.1);
+  color-scheme: light;
+}
+
+body {
+  background: #f7f4f1;
+  color: var(--ink);
+}
+
+nav {
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.logo,
+.menu-btn,
+nav ul li a,
+.sub-title,
+.wall-title,
+.tab-links,
+.tab-contents ul li a,
+.services-list div,
+.services-list div a,
+.work-cover,
+.btn,
+.btnn2,
+.post h3,
+.note h3 {
+  color: var(--ink);
+}
+
+.header-text p,
+#about,
+#blog,
+.contact-left p a,
+.social-icons a,
+.post p,
+.note p {
+  color: var(--ink-soft);
+}
+
+.logo span,
+.header-text h1 span,
+.tab-contents ul li span,
+.contact-left p i,
+.contact-left p a:hover,
+.social-icons a:hover,
+.work-cover i,
+.post time,
+.note time {
+  color: var(--accent);
+}
+
+.tab-links:hover {
+  background-color: #eae3de;
+}
+
+.services-list div,
+.post,
+.note {
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.services-list i {
+  color: var(--accent);
+}
+
+.services-list div:hover,
+.services-list div:hover i,
+.services-list div:hover a {
+  color: #ffffff;
+}
+
+.services-list div:hover {
+  background: var(--accent);
+}
+
+.work {
+  box-shadow: var(--shadow);
+}
+
+.work-cover {
+  background: linear-gradient(135deg, #ffffff, #ffdbe5);
+}
+
+.layer {
+  color: #ffffff;
+}
+
+.btn,
+.btnn2 {
+  border-color: var(--accent);
+}
+
+.btn.btn-solid,
+.btn:hover,
+.btnn2:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.btn.btn-solid:hover {
+  background: #a80034;
+}
+
+form input,
+form textarea {
+  border: 1px solid #cfc5bf;
+  background: #ffffff;
+  color: var(--ink);
+}
+
+form input::placeholder,
+form textarea::placeholder {
+  color: #756d6a;
+}
+
+#msg,
+#wall-msg {
+  color: #2c7a1f;
+}
+
+#msg.error,
+#wall-msg.error {
+  color: #b3261e;
+}
+
+.copyright {
+  background: #ece5e0;
+}
+
+.copyright i {
+  color: #b07d00;
+}
+
+.theme-toggle {
+  border-color: var(--line);
+  background: #ffffff;
+}
+
+.theme-toggle button {
+  color: var(--ink-soft);
+}
+
+.theme-toggle button[aria-pressed="true"] {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+@media only screen and (max-width: 950px) {
+  nav ul {
+    border-color: var(--line);
+    background: #ffffff;
+    box-shadow: 0 14px 34px rgba(70, 45, 35, 0.2);
+  }
+
+  nav ul li a:hover {
+    background: #f3ece8;
+  }
+}

@@ -8,7 +8,9 @@
     <meta name="description" content="Portfolio of Jacob Kyei Baffour Gyamfi, a Computer Science and Engineering graduate based in Ghana.">
     <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
     <link rel="stylesheet" href="STYLE.CSS">
-    <link rel="stylesheet" href="glass.css">
+    <link rel="stylesheet" href="glass.css" data-theme-css="glass">
+    <link rel="stylesheet" href="light.css" data-theme-css="light" media="not all">
+    <script src="theme.js"></script>
 </head>
 
 <body>
@@ -25,6 +27,11 @@
                     <li id="blog-link" hidden><a href="#blog">Blog</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
+                <div class="theme-toggle" role="group" aria-label="Theme">
+                    <button type="button" data-set-theme="dark" aria-label="Dark" title="Dark"><i class="fa-solid fa-moon"></i></button>
+                    <button type="button" data-set-theme="glass" aria-label="Liquid glass" title="Liquid glass"><i class="fa-solid fa-droplet"></i></button>
+                    <button type="button" data-set-theme="light" aria-label="Light" title="Light"><i class="fa-solid fa-sun"></i></button>
+                </div>
                 <button type="button" class="menu-btn" aria-label="Open menu" aria-controls="sidemenu" aria-expanded="false" onclick="togglemenu()"><i class="fa-solid fa-bars"></i></button>
             </nav>
             <div class="header-text">
