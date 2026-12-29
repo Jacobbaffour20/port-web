@@ -51,6 +51,27 @@ body {
   overflow-x: hidden;
 }
 
+/* Page background. A fixed layer is used because phones do not reliably
+   support background-attachment: fixed. */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  z-index: -1;
+  background: url(waves-wide.svg) center / cover no-repeat;
+  pointer-events: none;
+}
+
+@media (orientation: portrait) {
+  body::before {
+    background-image: url(waves-tall.svg);
+  }
+}
+
 img {
   max-width: 100%;
   height: auto;
@@ -61,9 +82,6 @@ img {
   min-height: 100vh;
   display: flex;
   align-items: center;
-  background:
-    linear-gradient(to top, #000000, transparent 25%),
-    radial-gradient(circle at 80% 45%, rgba(255, 0, 79, 0.35), transparent 55%);
 }
 
 #header .container {
@@ -203,7 +221,7 @@ nav ul li a:hover::after {
   font-weight: 500;
   cursor: pointer;
   position: relative;
-  background-color: black;
+  background-color: transparent;
   color: white;
   border: none;
   /* Removes default button border */
@@ -542,7 +560,7 @@ form textarea {
   border-radius: 6px;
   color: rgb(255, 255, 255);
   text-decoration: none;
-  background-color: black;
+  background-color: transparent;
   font-size: 16px;
 }
 
